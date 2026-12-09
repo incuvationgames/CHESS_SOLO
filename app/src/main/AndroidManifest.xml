@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Works fully offline: no network permissions. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:allowBackup="true"
+        android:appCategory="game"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme">
+        <activity
+            android:name="com.ittus.ichess.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name="com.ittus.ichess.GameActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name="com.ittus.ichess.ReviewActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name="com.ittus.ichess.CampaignActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name="com.ittus.ichess.PuzzleHubActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name="com.ittus.ichess.PuzzleActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name="com.ittus.ichess.AchievementsActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name="com.ittus.ichess.SettingsActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name="com.ittus.ichess.OpenActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name="com.ittus.ichess.ReplayActivity" android:exported="false" android:screenOrientation="portrait" />
+        <activity android:name="com.ittus.ichess.RenameActivity" android:exported="false" android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+
+        <provider
+            android:name="com.ittus.ichess.ShareProvider"
+            android:authorities="com.ittus.ichess.share"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

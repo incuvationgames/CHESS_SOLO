@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card" android:orientation="vertical" android:padding="18dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="New Game" android:textColor="@color/text" android:textSize="22sp" android:textStyle="bold" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Opponent"
+        android:textAllCaps="true" android:textColor="@color/text_dim" android:textSize="12sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">
+<TextView android:id="@+id/opp_ai" style="@style/Chip" android:layout_height="46dp" android:textSize="15sp" android:text="Computer" /><TextView android:id="@+id/opp_friend" style="@style/Chip" android:layout_height="46dp" android:textSize="14sp" android:text="Friend (same phone)" />
+</LinearLayout>
+    <LinearLayout android:id="@+id/level_section" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Difficulty"
+        android:textAllCaps="true" android:textColor="@color/text_dim" android:textSize="12sp" android:textStyle="bold" />
+        <TextView android:id="@+id/level_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/accent" android:textSize="18sp" android:textStyle="bold" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">
+<TextView android:id="@+id/level1" style="@style/Chip" android:layout_height="46dp" android:textSize="17sp" android:text="1" />
+<TextView android:id="@+id/level2" style="@style/Chip" android:layout_height="46dp" android:textSize="17sp" android:text="2" />
+<TextView android:id="@+id/level3" style="@style/Chip" android:layout_height="46dp" android:textSize="17sp" android:text="3" />
+<TextView android:id="@+id/level4" style="@style/Chip" android:layout_height="46dp" android:textSize="17sp" android:text="4" />
+<TextView android:id="@+id/level5" style="@style/Chip" android:layout_height="46dp" android:textSize="17sp" android:text="5" />
+</LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">
+<TextView android:id="@+id/level6" style="@style/Chip" android:layout_height="46dp" android:textSize="17sp" android:text="6" />
+<TextView android:id="@+id/level7" style="@style/Chip" android:layout_height="46dp" android:textSize="17sp" android:text="7" />
+<TextView android:id="@+id/level8" style="@style/Chip" android:layout_height="46dp" android:textSize="17sp" android:text="8" />
+<TextView android:id="@+id/level9" style="@style/Chip" android:layout_height="46dp" android:textSize="17sp" android:text="9" />
+<TextView android:id="@+id/level10" style="@style/Chip" android:layout_height="46dp" android:textSize="17sp" android:text="10" />
+</LinearLayout>
+        <TextView android:id="@+id/level_desc" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:minLines="2" android:textColor="@color/text_dim" android:textSize="13sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Your colour"
+        android:textAllCaps="true" android:textColor="@color/text_dim" android:textSize="12sp" android:textStyle="bold" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">
+<TextView android:id="@+id/color_white" style="@style/Chip" android:layout_height="46dp" android:textSize="15sp" android:text="White" /><TextView android:id="@+id/color_random" style="@style/Chip" android:layout_height="46dp" android:textSize="15sp" android:text="Random" /><TextView android:id="@+id/color_black" style="@style/Chip" android:layout_height="46dp" android:textSize="15sp" android:text="Black" />
+</LinearLayout>
+    </LinearLayout>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Variant"
+        android:textAllCaps="true" android:textColor="@color/text_dim" android:textSize="12sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">
+<TextView android:id="@+id/var0" style="@style/Chip" android:layout_height="46dp" android:textSize="14sp" android:text="Standard" /><TextView android:id="@+id/var1" style="@style/Chip" android:layout_height="46dp" android:textSize="14sp" android:text="Chess960" /><TextView android:id="@+id/var2" style="@style/Chip" android:layout_height="46dp" android:textSize="13sp" android:text="King of Hill" />
+</LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">
+<TextView android:id="@+id/var3" style="@style/Chip" android:layout_height="46dp" android:textSize="14sp" android:text="Three-check" /><TextView android:id="@+id/var4" style="@style/Chip" android:layout_height="46dp" android:textSize="14sp" android:text="Fog of War" />
+</LinearLayout>
+    <TextView android:id="@+id/variant_desc" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:minLines="2" android:textColor="@color/text_dim" android:textSize="13sp" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Clock"
+        android:textAllCaps="true" android:textColor="@color/text_dim" android:textSize="12sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal">
+<TextView android:id="@+id/tc0" style="@style/Chip" android:layout_height="46dp" android:textSize="14sp" android:text="Off" /><TextView android:id="@+id/tc1" style="@style/Chip" android:layout_height="46dp" android:textSize="14sp" android:text="3+2" /><TextView android:id="@+id/tc2" style="@style/Chip" android:layout_height="46dp" android:textSize="14sp" android:text="5 min" /><TextView android:id="@+id/tc3" style="@style/Chip" android:layout_height="46dp" android:textSize="14sp" android:text="10 min" /><TextView android:id="@+id/tc4" style="@style/Chip" android:layout_height="46dp" android:textSize="14sp" android:text="15+10" />
+</LinearLayout>
+    <Button android:id="@+id/start" style="@style/BigButton.Primary" android:layout_marginTop="18dp" android:text="Start Game" />
+    <Button android:id="@+id/cancel" style="@style/BigButton.Secondary" android:layout_height="50dp" android:layout_marginTop="8dp" android:text="Cancel" />
+</LinearLayout>
+</ScrollView>

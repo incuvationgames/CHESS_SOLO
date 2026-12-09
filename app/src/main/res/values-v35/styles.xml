@@ -1,0 +1,6 @@
+<resources>
+    <!-- Keep the classic (non edge-to-edge) layout on Android 15. -->
+    <style name="AppTheme" parent="AppTheme.Base">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

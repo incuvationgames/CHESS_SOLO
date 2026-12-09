@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Chess Game</string>
+    <string name="title">Chess</string>
+    <string name="subtitle">Play offline · 10 computer levels</string>
+    <string name="continue_game">Continue Game</string>
+    <string name="play_ai">Play vs Computer</string>
+    <string name="play_friend">Play vs Friend</string>
+    <string name="recorded">Recorded Games</string>
+    <string name="difficulty">Difficulty</string>
+    <string name="your_color">Your colour</string>
+    <string name="white">White</string>
+    <string name="black">Black</string>
+    <string name="random">Random</string>
+    <string name="start">Start Game</string>
+    <string name="cancel">Cancel</string>
+    <string name="undo">Undo</string>
+    <string name="hint">Hint</string>
+    <string name="offer_draw">Draw</string>
+    <string name="resign">Resign</string>
+    <string name="rematch">Rematch</string>
+    <string name="exit_game">Exit</string>
+    <string name="prev">Back</string>
+    <string name="next">Forward</string>
+    <string name="sort_name">By name</string>
+    <string name="sort_date">By date</string>
+    <string name="no_games">No recorded games yet.\nFinish a game and choose to save it.</string>
+    <string name="save_title">Save this game</string>
+    <string name="save_hint">Game title</string>
+    <string name="save">Save</string>
+    <string name="discard">Discard</string>
+    <string name="dialog_save_recording">Save a recording of this game so you can replay it later?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="flip">Flip board</string>
+    <string name="back">Back</string>
+</resources>
