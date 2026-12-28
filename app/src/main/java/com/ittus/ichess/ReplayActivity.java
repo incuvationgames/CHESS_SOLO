@@ -26,6 +26,7 @@ public class ReplayActivity extends Activity implements ChessBoardView.Listener 
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_replay);
+		SystemBars.apply(this);
 		board = (ChessBoardView) findViewById(R.id.board);
 		board.setListener(this);
 		board.setInteractive(false);

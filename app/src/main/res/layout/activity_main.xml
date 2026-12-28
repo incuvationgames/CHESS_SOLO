@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
-<ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+<ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/card" android:gravity="center_vertical"
@@ -62,6 +63,16 @@
             </LinearLayout>
         </LinearLayout>
 
+
+        <LinearLayout android:id="@+id/card_premium" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp" android:layout_marginTop="10dp"
+            android:background="@drawable/btn_primary" android:clickable="true" android:focusable="true"
+            android:gravity="center_vertical" android:onClick="openPremium" android:orientation="horizontal" android:paddingLeft="16dp" android:paddingRight="14dp">
+            <ImageView android:layout_width="30dp" android:layout_height="30dp" android:contentDescription="@null" android:src="@drawable/ic_star" android:tint="@color/on_accent" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="14dp" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Go Premium" android:textColor="@color/on_accent" android:textSize="18sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No ads · unlimited hints · every theme" android:textColor="@color/on_accent" android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:layout_marginLeft="-5dp" android:layout_marginRight="-5dp" android:orientation="horizontal">
 
             <LinearLayout android:id="@+id/tile_achievements" android:layout_width="0dp" android:layout_height="96dp" android:layout_margin="5dp" android:layout_weight="1"
@@ -85,6 +96,8 @@
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
+<FrameLayout android:id="@+id/ad_banner" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
+</LinearLayout>
 <TextView android:id="@+id/toast_banner" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|center_horizontal"
     android:layout_marginTop="16dp" android:background="@drawable/card_active" android:elevation="8dp" android:paddingLeft="16dp" android:paddingTop="12dp"
     android:paddingRight="18dp" android:paddingBottom="12dp" android:textColor="@color/text" android:textSize="15sp" android:visibility="gone" />

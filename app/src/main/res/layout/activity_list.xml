@@ -14,6 +14,7 @@
         <LinearLayout android:id="@+id/list_container" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" android:paddingLeft="14dp" android:paddingRight="14dp" android:paddingBottom="16dp" />
     </ScrollView>
+    <FrameLayout android:id="@+id/ad_banner" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
 </LinearLayout>
 <TextView android:id="@+id/toast_banner" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|center_horizontal"
     android:layout_marginTop="56dp" android:background="@drawable/card_active" android:elevation="8dp" android:paddingLeft="16dp" android:paddingTop="12dp"

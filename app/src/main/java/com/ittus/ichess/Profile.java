@@ -38,6 +38,7 @@ final class Profile {
 	void set(String key, String v) { p.edit().putString(key, v).apply(); }
 	void set(String key, int v) { p.edit().putInt(key, v).apply(); }
 	int getInt(String key, int def) { return p.getInt(key, def); }
+	boolean getBool(String key, boolean def) { return p.getBoolean(key, def); }
 	String getString(String key, String def) { return p.getString(key, def); }
 
 	// ------------------------------------------------------------ XP and level

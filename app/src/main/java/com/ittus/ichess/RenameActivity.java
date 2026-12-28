@@ -23,6 +23,7 @@ public class RenameActivity extends Activity {
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_rename);
+		SystemBars.apply(this);
 		pgn = getIntent().getStringExtra(EXTRA_PGN);
 		if (pgn == null) { finish(); return; }
 		EditText et = (EditText) findViewById(R.id.editText1);

@@ -13,12 +13,15 @@ import android.widget.TextView;
 public abstract class ListScreen extends Activity {
 
 	protected LinearLayout container;
+	private com.google.android.gms.ads.AdView banner;
+	private boolean bannerPremium;
 	protected float dp;
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_list);
+		SystemBars.apply(this);
 		Sounds.init(this);
 		dp = getResources().getDisplayMetrics().density;
 		container = (LinearLayout) findViewById(R.id.list_container);
@@ -28,6 +31,37 @@ public abstract class ListScreen extends Activity {
 	protected void onResume() {
 		super.onResume();
 		refresh();
+		if (wantsBanner()) updateBanner();
+	}
+
+	@Override
+	protected void onPause() {
+		if (banner != null) banner.pause();
+		super.onPause();
+	}
+
+	@Override
+	protected void onDestroy() {
+		if (banner != null) banner.destroy();
+		super.onDestroy();
+	}
+
+	/** Menu screens show a banner ad for free players. Never on the board. */
+	protected boolean wantsBanner() { return false; }
+
+	private void updateBanner() {
+		Monetization m = Monetization.get(this);
+		android.widget.FrameLayout slot = (android.widget.FrameLayout) findViewById(R.id.ad_banner);
+		if (m.isPremium()) {
+			if (banner != null) { banner.destroy(); banner = null; }
+			slot.removeAllViews();
+			slot.setVisibility(View.GONE);
+		} else if (banner == null || bannerPremium) {
+			banner = m.attachBanner(this, slot);
+		} else {
+			banner.resume();
+		}
+		bannerPremium = m.isPremium();
 	}
 
 	protected void refresh() {

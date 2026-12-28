@@ -71,6 +71,7 @@ public class GameActivity extends Activity implements ChessBoardView.Listener {
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_game);
+		SystemBars.apply(this);
 		Sounds.init(this);
 		profile = Profile.get(this);
 		worker = Executors.newSingleThreadExecutor();
@@ -381,6 +382,8 @@ public class GameActivity extends Activity implements ChessBoardView.Listener {
 		Ui.setTileEnabled(findViewById(R.id.button_draw), idle && game.ply() >= 2);
 		Ui.setTileEnabled(findViewById(R.id.button_resign), idle);
 		findViewById(R.id.panel_actions).setVisibility(ended ? View.GONE : View.VISIBLE);
+		int hl = Monetization.get(this).hintsLeft();
+		((TextView) findViewById(R.id.hint_label)).setText(hl == Integer.MAX_VALUE ? "Hint" : "Hint (" + hl + ")");
 		findViewById(R.id.panel_gameover).setVisibility(ended ? View.VISIBLE : View.GONE);
 	}
 
@@ -720,6 +723,9 @@ public class GameActivity extends Activity implements ChessBoardView.Listener {
 
 	public void hint(View view) {
 		if (ended || aiThinking || hintBusy || coachPaused || fog()) return;
+		final Monetization money = Monetization.get(this);
+		if (money.hintsLeft() <= 0) { offerMoreHints(); return; }
+		money.useHint();
 		hintBusy = true;
 		usedHelp = true;
 		renderStatus(); renderButtons();
@@ -740,6 +746,34 @@ public class GameActivity extends Activity implements ChessBoardView.Listener {
 				});
 			}
 		});
+	}
+
+	private void offerMoreHints() {
+		final Monetization money = Monetization.get(this);
+		AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle("Out of hints for today")
+				.setMessage("You get " + Monetization.FREE_HINTS_PER_DAY + " free hints every day."
+						+ (money.rewardedReady() ? " Watch a short video for " + Monetization.HINTS_PER_REWARD + " more," : "")
+						+ " or go Premium for unlimited hints and no ads.")
+				.setNegativeButton("Go Premium", new DialogInterface.OnClickListener() {
+					@Override public void onClick(DialogInterface d, int w) { startActivity(new Intent(GameActivity.this, PremiumActivity.class)); }
+				})
+				.setNeutralButton("Not now", null);
+		if (money.rewardedReady()) {
+			b.setPositiveButton("Watch video", new DialogInterface.OnClickListener() {
+				@Override public void onClick(DialogInterface d, int w) {
+					stopClock();
+					money.showRewarded(GameActivity.this, new Runnable() {
+						@Override public void run() {
+							money.addHints(Monetization.HINTS_PER_REWARD);
+							Ui.banner(banner, "+" + Monetization.HINTS_PER_REWARD + " hints");
+						}
+					}, new Runnable() {
+						@Override public void run() { renderButtons(); if (!ended && !coachPaused) startClock(); }
+					});
+				}
+			});
+		}
+		b.show();
 	}
 
 	public void offerDraw(View view) {
@@ -849,6 +883,7 @@ public class GameActivity extends Activity implements ChessBoardView.Listener {
 		}
 		Sounds.buzz(board, true);
 
+		Monetization.get(this).onGameFinished();
 		StringBuilder details = new StringBuilder(game.reason);
 		List<Achievements.Def> unlocked = new ArrayList<Achievements.Def>();
 		int xp;
@@ -957,6 +992,10 @@ public class GameActivity extends Activity implements ChessBoardView.Listener {
 	}
 
 	public void review(View v) {
+		Monetization.get(this).maybeShowInterstitial(this, new Runnable() { @Override public void run() { openReview(); } });
+	}
+
+	private void openReview() {
 		Intent i = new Intent(this, ReviewActivity.class);
 		i.putExtra(ReviewActivity.EXTRA_PGN, pgnWithNames());
 		i.putExtra(ReviewActivity.EXTRA_FLIPPED, mode != MODE_FRIEND && !humanWhite);
@@ -964,6 +1003,10 @@ public class GameActivity extends Activity implements ChessBoardView.Listener {
 	}
 
 	public void rematch(View v) {
+		Monetization.get(this).maybeShowInterstitial(this, new Runnable() { @Override public void run() { doRematch(); } });
+	}
+
+	private void doRematch() {
 		aiToken++;
 		findViewById(R.id.result_stars).setVisibility(View.GONE);
 		newGame();
@@ -974,6 +1017,10 @@ public class GameActivity extends Activity implements ChessBoardView.Listener {
 	}
 
 	public void exitGame(View v) {
+		Monetization.get(this).maybeShowInterstitial(this, new Runnable() { @Override public void run() { doExit(); } });
+	}
+
+	private void doExit() {
 		if (saved || game.ply() < 2) { finish(); return; }
 		new AlertDialog.Builder(this).setTitle("Save this game?")
 				.setMessage("Saved games can be replayed and reviewed later.")

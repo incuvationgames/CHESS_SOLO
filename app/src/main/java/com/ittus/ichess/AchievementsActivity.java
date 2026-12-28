@@ -6,6 +6,9 @@ import java.util.Set;
 public class AchievementsActivity extends ListScreen {
 
 	@Override
+	protected boolean wantsBanner() { return true; }
+
+	@Override
 	protected void build() {
 		Profile p = Profile.get(this);
 		Set<String> have = p.achievements();

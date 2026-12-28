@@ -290,7 +290,7 @@
             </LinearLayout>
             <LinearLayout android:id="@+id/button_hint" style="@style/ActionTile" android:layout_height="64dp" android:onClick="hint">
                 <ImageView style="@style/ActionTileIcon" android:layout_width="24dp" android:layout_height="24dp" android:contentDescription="@null" android:src="@drawable/ic_hint" />
-                <TextView style="@style/ActionTileLabel" android:layout_marginTop="2dp" android:text="Hint" />
+                <TextView android:id="@+id/hint_label" style="@style/ActionTileLabel" android:layout_marginTop="2dp" android:text="Hint" />
             </LinearLayout>
             <LinearLayout android:id="@+id/button_draw" style="@style/ActionTile" android:layout_height="64dp" android:onClick="offerDraw">
                 <ImageView style="@style/ActionTileIcon" android:layout_width="24dp" android:layout_height="24dp" android:contentDescription="@null" android:src="@drawable/ic_draw" />

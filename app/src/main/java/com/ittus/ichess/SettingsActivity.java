@@ -17,6 +17,19 @@ public class SettingsActivity extends ListScreen {
 		final Profile p = Profile.get(this);
 		setTitleText("Settings");
 		setBadge("Level " + p.level());
+		final Monetization money = Monetization.get(this);
+		final boolean premium = money.isPremium();
+		section("Premium");
+		card(null, premium ? "Premium is active" : "Go Premium",
+				premium ? "No ads, unlimited hints, every theme. Thank you!" : "Remove ads, unlimited hints, unlock every theme now",
+				null, new View.OnClickListener() {
+					@Override public void onClick(View v) { startActivity(new android.content.Intent(SettingsActivity.this, PremiumActivity.class)); }
+				});
+		if (money.privacyOptionsRequired()) {
+			card(null, "Ad privacy choices", "Change how ads use your data", null, new View.OnClickListener() {
+				@Override public void onClick(View v) { money.showPrivacyOptions(SettingsActivity.this); }
+			});
+		}
 		section("Gameplay");
 		toggle("coach", "Coach", "Rates your moves and offers a retry after mistakes", p.coach());
 		toggle("show_moves", "Show legal moves", "Dots where the selected piece can go", p.showMoves());
@@ -28,7 +41,7 @@ public class SettingsActivity extends ListScreen {
 
 		section("Board theme");
 		for (final Themes.Board b : Themes.BOARDS) {
-			boolean unlocked = p.level() >= b.unlockLevel;
+			boolean unlocked = premium || p.level() >= b.unlockLevel;
 			boolean selected = p.boardTheme().equals(b.id);
 			ImageView sw = new ImageView(this);
 			sw.setImageBitmap(boardSwatch(b));
@@ -39,7 +52,7 @@ public class SettingsActivity extends ListScreen {
 		}
 		section("Pieces");
 		for (final Themes.Pieces ps : Themes.PIECES) {
-			boolean unlocked = p.level() >= ps.unlockLevel;
+			boolean unlocked = premium || p.level() >= ps.unlockLevel;
 			boolean selected = p.pieceSet().equals(ps.id);
 			ImageView sw = new ImageView(this);
 			sw.setImageBitmap(pieceSwatch(ps));
@@ -49,7 +62,7 @@ public class SettingsActivity extends ListScreen {
 					} : null).setAlpha(unlocked ? 1f : 0.5f);
 		}
 		section("About");
-		card(null, "Chess Game 4.0", "Puzzles from the Lichess puzzle database (public domain, CC0).", null, null);
+ 		card(null, "Chess Game 5.0", "Puzzles from the Lichess puzzle database (public domain, CC0).", null, null);
 	}
 
 	private void toggle(final String key, String title, String sub, boolean on) {

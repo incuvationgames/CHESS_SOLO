@@ -11,6 +11,9 @@ import android.widget.ImageView;
 public class PuzzleHubActivity extends ListScreen {
 
 	@Override
+	protected boolean wantsBanner() { return true; }
+
+	@Override
 	protected void build() {
 		Profile p = Profile.get(this);
 		try { PuzzleDb.load(getAssets().open("puzzles.txt")); } catch (Exception e) { finish(); return; }

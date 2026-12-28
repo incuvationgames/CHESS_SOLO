@@ -48,6 +48,7 @@ public class PuzzleActivity extends Activity implements ChessBoardView.Listener 
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_puzzle);
+		SystemBars.apply(this);
 		Sounds.init(this);
 		profile = Profile.get(this);
 		try { PuzzleDb.load(getAssets().open("puzzles.txt")); } catch (Exception e) { finish(); return; }
@@ -314,6 +315,7 @@ public class PuzzleActivity extends Activity implements ChessBoardView.Listener 
 		prompt.setText(msg.toString());
 		boolean firstTime = !profile.solvedPuzzles().contains(puzzle.id);
 		profile.markSolved(puzzle.id);
+		if (firstTime) Monetization.get(this).onPuzzleSolved();
 		info.setText("Puzzle rating " + puzzle.rating + " · " + puzzle.themes.replace(" ", ", "));
 		int xp = firstTime ? (failed ? 5 : 10) : 2;
 		if (mode == MODE_DAILY && !profile.dailySolvedToday()) {
@@ -349,6 +351,10 @@ public class PuzzleActivity extends Activity implements ChessBoardView.Listener 
 
 	public void next(View v) {
 		if (mode == MODE_DAILY) { finish(); return; }
+		Monetization.get(this).maybeShowInterstitial(this, new Runnable() { @Override public void run() { goNext(); } });
+	}
+
+	private void goNext() {
 		if (mode == MODE_PACK) {
 			packIndex++;
 			if (packIndex >= pack.size()) { Ui.banner(banner, "Pack complete!"); packIndex = 0; }

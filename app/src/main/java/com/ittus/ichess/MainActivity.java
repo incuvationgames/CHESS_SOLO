@@ -16,7 +16,9 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 
 /** Home screen: profile, continue, campaign, play, puzzles and more. */
-public class MainActivity extends Activity {
+public class MainActivity extends Activity implements Monetization.Listener {
+
+	private com.google.android.gms.ads.AdView banner;
 
 	static final String[] LEVEL_INFO = { "",
 			"Makes lots of mistakes. Perfect for learning how the pieces move.",
@@ -43,15 +45,53 @@ public class MainActivity extends Activity {
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.activity_main);
+		SystemBars.apply(this);
 		Sounds.init(this);
 		new Thread(new Runnable() {
 			@Override public void run() { try { PuzzleDb.load(getAssets().open("puzzles.txt")); } catch (Exception ignored) { } }
 		}, "puzzles").start();
+		Monetization.get(this).addListener(this);
+		Monetization.get(this).start(this);
+	}
+
+	@Override
+	public void onPremiumChanged(boolean premium) { refreshUi(); }
+
+	@Override
+	protected void onPause() {
+		if (banner != null) banner.pause();
+		super.onPause();
+	}
+
+	@Override
+	protected void onDestroy() {
+		Monetization.get(this).removeListener(this);
+		if (banner != null) banner.destroy();
+		super.onDestroy();
+	}
+
+	public void openPremium(View v) { startActivity(new Intent(this, PremiumActivity.class)); }
+
+	private void updateBanner(boolean premium) {
+		android.widget.FrameLayout slot = (android.widget.FrameLayout) findViewById(R.id.ad_banner);
+		if (premium) {
+			if (banner != null) { banner.destroy(); banner = null; }
+			slot.removeAllViews();
+			slot.setVisibility(View.GONE);
+		} else if (banner == null) {
+			banner = Monetization.get(this).attachBanner(this, slot);
+		} else {
+			banner.resume();
+		}
 	}
 
 	@Override
 	protected void onResume() {
 		super.onResume();
+		refreshUi();
+	}
+
+	private void refreshUi() {
 		Profile p = Profile.get(this);
 		int lvl = p.level(), xp = p.xp();
 		int lo = Profile.xpForLevel(lvl), hi = Profile.xpForLevel(lvl + 1);
@@ -82,6 +122,9 @@ public class MainActivity extends Activity {
 		((TextView) findViewById(R.id.achievements_sub)).setText(p.achievements().size() + "/" + Achievements.ALL.length);
 		((TextView) findViewById(R.id.saved_sub)).setText("Replay");
 		((TextView) findViewById(R.id.settings_sub)).setText("Themes");
+		boolean premium = Monetization.get(this).isPremium();
+		findViewById(R.id.card_premium).setVisibility(premium ? View.GONE : View.VISIBLE);
+		updateBanner(premium);
 	}
 
 	private boolean confirmReplace(final Runnable start) {

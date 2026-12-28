@@ -1,9 +1,16 @@
-# Chess Game – v4.0
+# Chess Game – v5.0
 
-Private backup of the Chess Game Android app. The latest installable build is in `releases/ChessGame-v4.0.apk`.
+Private backup of the Chess Game Android app. `releases/ChessGame-v4.0.apk` is the last build without ads. Version 5.0 (ads + Premium) is built in Android Studio; see MONETIZATION.md.
 
 The original CodeCanyon package was a native Android app (Java, Eclipse ADT, API 19/21).
 It was **not** a Unity project. This folder is the same game moved to a modern Android Studio / Gradle project.
+
+## v5.0 – Monetization
+- Free with gentle ads: banners on menu screens only, an occasional full-screen ad between games, and optional reward videos for extra hints.
+- **Premium**, a one-time in-app purchase (Google Play Billing 9.1): no ads, unlimited hints, every theme and piece set.
+- Google consent (UMP) before any ad, plus ad privacy choices in Settings.
+- Targets Android 16 (API 36) with edge-to-edge layout handling. Minimum Android 7.0 (API 24), required by Google Mobile Ads 25.5.
+- Build with Android Studio (AGP 9.5, Gradle 9.6). See **MONETIZATION.md** for AdMob and Play Console setup.
 
 ## v4.0 – Coach, campaign, puzzles, variants
 - **Coach:** rates every move (Brilliant, Best, Excellent, Good, Inaccuracy, Mistake, Blunder) with a one-line explanation. After a mistake against the computer it offers "Try again". The post-game **Review** shows accuracy for each side, an evaluation graph, key moments and the better move for each error.

@@ -39,6 +39,9 @@ public class OpenActivity extends ListScreen {
 	}
 
 	@Override
+	protected boolean wantsBanner() { return true; }
+
+	@Override
 	protected void build() {
 		setTitleText("Saved Games");
 		List<File> files = new ArrayList<File>();

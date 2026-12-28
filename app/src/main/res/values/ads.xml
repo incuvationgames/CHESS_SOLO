@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      AdMob IDs. These are Google's public TEST IDs, safe to use while developing.
+      Before publishing:
+        1. Create the app and three ad units (Banner, Interstitial, Rewarded) in AdMob.
+        2. Replace the four "real_" values below with your own IDs.
+        3. In app/build.gradle set use_test_ads to 'false' for the release build.
+      Never tap your own live ads: AdMob can suspend the account.
+    -->
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+
+    <string name="real_banner_id" translatable="false">ca-app-pub-3940256099942544/9214589741</string>
+    <string name="real_interstitial_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+    <string name="real_rewarded_id" translatable="false">ca-app-pub-3940256099942544/5224354917</string>
+
+    <!-- Google's official test units (do not change) -->
+    <string name="test_banner_id" translatable="false">ca-app-pub-3940256099942544/9214589741</string>
+    <string name="test_interstitial_id" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+    <string name="test_rewarded_id" translatable="false">ca-app-pub-3940256099942544/5224354917</string>
+
+    <!-- In-app product ID: create a one-time product with this ID in Play Console -->
+    <string name="premium_product_id" translatable="false">premium_unlock</string>
+</resources>

@@ -15,6 +15,9 @@ import android.widget.TextView;
 public class CampaignActivity extends ListScreen {
 
 	@Override
+	protected boolean wantsBanner() { return true; }
+
+	@Override
 	protected void build() {
 		Profile p = Profile.get(this);
 		setTitleText("Campaign");
