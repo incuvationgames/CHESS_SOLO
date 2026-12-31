@@ -14,7 +14,8 @@ import android.provider.OpenableColumns;
 /** Serves shared images from the app's cache to other apps (read-only). */
 public class ShareProvider extends ContentProvider {
 
-	static final String AUTHORITY = "com.ittus.ichess.share";
+	/** Authority is "<applicationId>.share" (see AndroidManifest). */
+	static String authority(android.content.Context c) { return c.getPackageName() + ".share"; }
 
 	@Override public boolean onCreate() { return true; }
 

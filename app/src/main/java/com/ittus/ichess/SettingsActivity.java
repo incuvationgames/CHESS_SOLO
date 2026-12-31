@@ -62,7 +62,7 @@ public class SettingsActivity extends ListScreen {
 					} : null).setAlpha(unlocked ? 1f : 0.5f);
 		}
 		section("About");
- 		card(null, "Chess Game 5.0", "Puzzles from the Lichess puzzle database (public domain, CC0).", null, null);
+ 		card(null, "Chess Solo 5.0", "Puzzles from the Lichess puzzle database (public domain, CC0).", null, null);
 	}
 
 	private void toggle(final String key, String title, String sub, boolean on) {

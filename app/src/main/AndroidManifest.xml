@@ -43,7 +43,7 @@
 
         <provider
             android:name="com.ittus.ichess.ShareProvider"
-            android:authorities="com.ittus.ichess.share"
+            android:authorities="${applicationId}.share"
             android:exported="false"
             android:grantUriPermissions="true" />
     </application>

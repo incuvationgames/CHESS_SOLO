@@ -152,7 +152,7 @@ final class Game {
 		StringBuilder sb = new StringBuilder();
 		Map<String, String> t = new LinkedHashMap<String, String>();
 		t.put("Event", "Casual game");
-		t.put("Site", "Chess Game app");
+		t.put("Site", "Chess Solo app");
 		t.put("Date", new SimpleDateFormat("yyyy.MM.dd", Locale.US).format(new Date()));
 		t.put("White", "White");
 		t.put("Black", "Black");

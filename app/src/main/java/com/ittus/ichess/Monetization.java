@@ -151,7 +151,7 @@ final class Monetization implements PurchasesUpdatedListener {
 	}
 
 	private synchronized void initAds() {
-		if (adsInitialized || isPremium()) return;
+		if (adsInitialized || isPremium() || !adsConfigured()) return;
 		adsInitialized = true;
 		new Thread(new Runnable() {
 			@Override public void run() {
@@ -176,6 +176,15 @@ final class Monetization implements PurchasesUpdatedListener {
 	}
 
 	private boolean testAds() { return app.getResources().getBoolean(R.bool.use_test_ads); }
+
+	/**
+	 * A release build never shows Google's test ads: until the real_ IDs in
+	 * res/values/ads.xml are replaced with your own AdMob IDs, ads stay off.
+	 */
+	boolean adsConfigured() {
+		return testAds() || !unit("banner").contains(GOOGLE_TEST_PUBLISHER);
+	}
+	private static final String GOOGLE_TEST_PUBLISHER = "3940256099942544";
 	private String unit(String name) {
 		int id = app.getResources().getIdentifier((testAds() ? "test_" : "real_") + name + "_id", "string", app.getPackageName());
 		return app.getString(id);

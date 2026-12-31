@@ -101,7 +101,7 @@ final class Ui {
 			fos.close();
 			Intent i = new Intent(Intent.ACTION_SEND);
 			i.setType("image/png");
-			i.putExtra(Intent.EXTRA_STREAM, Uri.parse("content://" + ShareProvider.AUTHORITY + "/chess.png"));
+			i.putExtra(Intent.EXTRA_STREAM, Uri.parse("content://" + ShareProvider.authority(a) + "/chess.png"));
 			i.putExtra(Intent.EXTRA_TEXT, caption);
 			i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 			a.startActivity(Intent.createChooser(i, "Share position"));

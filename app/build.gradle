@@ -3,17 +3,22 @@ plugins {
 }
 
 android {
-    namespace 'com.ittus.ichess'
+    namespace 'com.ittus.ichess' // Java package; the Play ID is applicationId below
     compileSdk 36
 
     defaultConfig {
-        applicationId 'com.ittus.ichess'
+        applicationId 'com.incuvationgames.chess'
         // 24 is the minimum for Google Mobile Ads SDK 25.5+.
         minSdk 24
         // Google Play requires API 36 for app updates.
         targetSdk 36
         versionCode 5
         versionName '5.0'
+    }
+
+    buildFeatures {
+        // Needed for the resValue lines below (off by default since AGP 9).
+        resValues true
     }
 
     buildTypes {
@@ -24,8 +29,9 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            // Set to 'false' once your real AdMob IDs are in res/values/ads.xml.
-            resValue 'bool', 'use_test_ads', 'true'
+            // Release uses the real_ IDs in res/values/ads.xml. While those are still
+            // Google's test IDs the release build shows no ads at all (see Monetization).
+            resValue 'bool', 'use_test_ads', 'false'
         }
     }
 

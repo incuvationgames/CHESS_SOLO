@@ -5,7 +5,8 @@
       Before publishing:
         1. Create the app and three ad units (Banner, Interstitial, Rewarded) in AdMob.
         2. Replace the four "real_" values below with your own IDs.
-        3. In app/build.gradle set use_test_ads to 'false' for the release build.
+        Debug builds always use the test_ IDs. Release builds use the real_ IDs and
+        show no ads at all while those are still Google's test IDs.
       Never tap your own live ads: AdMob can suspend the account.
     -->
     <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
