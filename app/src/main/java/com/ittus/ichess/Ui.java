@@ -117,4 +117,17 @@ final class Ui {
 		i.putExtra(Intent.EXTRA_TEXT, text);
 		a.startActivity(Intent.createChooser(i, "Share game"));
 	}
+
+	/** Opens the developer's page on Google Play (falls back to the browser). */
+	static void openMoreApps(Activity a) {
+		try {
+			Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(a.getString(R.string.more_apps_market)));
+			i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+			a.startActivity(i);
+		} catch (Exception e) {
+			try {
+				a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(a.getString(R.string.more_apps_web))));
+			} catch (Exception ignored) { }
+		}
+	}
 }

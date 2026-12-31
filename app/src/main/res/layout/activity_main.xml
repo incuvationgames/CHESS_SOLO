@@ -94,6 +94,15 @@
                 <TextView android:id="@+id/settings_sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/text_dim" android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
+        <LinearLayout android:id="@+id/card_more_apps" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64dp" android:layout_marginTop="5dp"
+            android:background="@drawable/btn_secondary" android:clickable="true" android:focusable="true"
+            android:gravity="center_vertical" android:onClick="openMoreApps" android:orientation="horizontal" android:paddingLeft="16dp" android:paddingRight="14dp">
+            <ImageView android:layout_width="28dp" android:layout_height="28dp" android:contentDescription="@null" android:src="@drawable/ic_play" android:tint="@color/text" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="14dp" android:layout_weight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="More games" android:textColor="@color/text" android:textSize="17sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Try our other free games on Google Play" android:textColor="@color/text_dim" android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>
 <FrameLayout android:id="@+id/ad_banner" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />

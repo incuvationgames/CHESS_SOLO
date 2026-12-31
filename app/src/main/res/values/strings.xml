@@ -34,4 +34,7 @@
     <string name="no">No</string>
     <string name="flip">Flip board</string>
     <string name="back">Back</string>
+    <!-- "More games" button: opens the Incuvation developer page on Google Play. -->
+    <string name="more_apps_market" translatable="false">market://dev?id=6532314823071616147</string>
+    <string name="more_apps_web" translatable="false">https://play.google.com/store/apps/dev?id=6532314823071616147</string>
 </resources>

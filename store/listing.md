@@ -39,7 +39,7 @@ Games › Board
 Chess, Board, Puzzle, Strategy, Offline
 
 ## Contact
-Email: (your support email)
+Email: support@incuvationlabs.com
 Privacy policy URL: (public link of the Chess Solo privacy policy page)
 
 ## Graphics

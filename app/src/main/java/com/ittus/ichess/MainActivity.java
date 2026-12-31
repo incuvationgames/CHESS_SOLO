@@ -147,6 +147,7 @@ public class MainActivity extends Activity implements Monetization.Listener {
 	public void openPuzzles(View v) { startActivity(new Intent(this, PuzzleHubActivity.class)); }
 	public void openAchievements(View v) { startActivity(new Intent(this, AchievementsActivity.class)); }
 	public void openSettings(View v) { startActivity(new Intent(this, SettingsActivity.class)); }
+	public void openMoreApps(View v) { Sounds.play("select"); Ui.openMoreApps(this); }
 	public void launchOpen(View v) { startActivity(new Intent(this, OpenActivity.class)); }
 
 	public void playGame(View v) {

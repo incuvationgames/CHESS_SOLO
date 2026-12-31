@@ -62,6 +62,9 @@ public class SettingsActivity extends ListScreen {
 					} : null).setAlpha(unlocked ? 1f : 0.5f);
 		}
 		section("About");
+		card(null, "More games", "Try our other free games on Google Play", null, new View.OnClickListener() {
+			@Override public void onClick(View v) { Ui.openMoreApps(SettingsActivity.this); }
+		});
  		card(null, "Chess Solo 5.0", "Puzzles from the Lichess puzzle database (public domain, CC0).", null, null);
 	}
 
